@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1학년 5반</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-box">
+            <h2 class="auth-title">회원가입 / 로그인</h2>
+            <div class="auth-tabs">
+                <button id="authLoginTab" class="auth-tab active">로그인</button>
+                <button id="authRegisterTab" class="auth-tab">회원가입</button>
+            </div>
+            <div id="loginPanel" class="auth-panel active">
+                <input id="loginId" class="input-field auth-input" placeholder="아이디 입력">
+                <input id="loginPassword" class="input-field auth-input" type="password" placeholder="비밀번호 입력">
+                <button id="loginSubmit" class="btn-add">로그인</button>
+                <p class="auth-hint">회원가입한 아이디로 로그인하세요. 익명 사용은 허용되지 않습니다.</p>
+            </div>
+            <div id="registerPanel" class="auth-panel">
+                <input id="registerId" class="input-field auth-input" placeholder="아이디 입력">
+                <input id="registerPassword" class="input-field auth-input" type="password" placeholder="비밀번호 입력">
+                <select id="registerName" class="input-field auth-input">
+                    <option value="">본명 닉네임 선택</option>
+                    <option>이태희 선생님</option>
+                    <option>강보성</option>
+                    <option>고윤영</option>
+                    <option>김강산</option>
+                    <option>김나은</option>
+                    <option>김나린</option>
+                    <option>김나현</option>
+                    <option>김민서</option>
+                    <option>김민재</option>
+                    <option>김서준</option>
+                    <option>김재율</option>
+                    <option>김주은</option>
+                    <option>류소율</option>
+                    <option>서유주</option>
+                    <option>안지우</option>
+                    <option>양희건</option>
+                    <option>연소율</option>
+                    <option>오병우</option>
+                    <option>윤채원</option>
+                    <option>이경주</option>
+                    <option>이다은</option>
+                    <option>이루다</option>
+                    <option>이예빈</option>
+                    <option>이준영</option>
+                    <option>인수진</option>
+                    <option>장현우</option>
+                    <option>정원재</option>
+                    <option>정윤환</option>
+                    <option>채원우</option>
+                    <option>최영웅</option>
+                    <option>황다인</option>
+                </select>
+                <button id="registerSubmit" class="btn-add">회원가입</button>
+                <p class="auth-hint">닉네임은 등록된 본명 중 하나만 선택 가능합니다.</p>
+            </div>
+            <div id="authError" class="auth-error"></div>
+        </div>
+    </div>
+
+    <div id="adminOverlay" class="auth-overlay" style="display:none;">
+        <div class="auth-box">
+            <h2 class="auth-title">관리자용 가입자 목록</h2>
+            <div id="adminUserList" class="admin-user-list"></div>
+            <button id="adminCloseBtn" class="btn-secondary">닫기</button>
+        </div>
+    </div>
+
+    <!-- 상단 네비게이션 -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-left">
+                <div class="nav-title-group">
+                    <h1 class="nav-title">1학년 5반</h1>
+                    <span id="adminLabel" class="admin-label" title="관리자용 계정 목록 보기">관리자용</span>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="site-auth">
+                    <button id="openLoginBtn" class="btn-primary">사이트 로그인</button>
+                    <button id="logoutBtn" class="btn-secondary" style="display:none;">로그아웃</button>
+                </div>
+                <div id="statusText" class="status-text">로그인 후 이용하세요.</div>
+                <ul class="nav-links">
+                    <li><a href="#encyclopedia">백과사전</a></li>
+                    <li><a href="#board">게시판</a></li>
+                    <li><a href="#gallery">그림판</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div id="navbarSpacer" class="navbar-spacer"></div>
+
+    <!-- 메인 콘텐츠 -->
+    <main id="mainContent" class="main-content">
+
+        <!-- ===== 백과사전 섹션 ===== -->
+        <section id="encyclopedia" class="section-module">
+            <div class="section-header">
+                <h2 class="section-title">백과사전</h2>
+                <button class="btn-add" onclick="openEntryModal()">+ 추가</button>
+            </div>
+            
+            <!-- 검색창 -->
+            <input type="text" id="entrySearch" placeholder="검색..." class="search-input" onkeyup="searchEntries()">
+            
+            <!-- 카테고리 탭 -->
+            <div class="category-scroll" id="entryCategoryContainer">
+                <button class="category-btn active" data-category="all" onclick="filterEntriesByCategory(this)">모두</button>
+                <button class="category-btn" data-category="math" onclick="filterEntriesByCategory(this)">수학</button>
+                <button class="category-btn" data-category="science" onclick="filterEntriesByCategory(this)">과학</button>
+                <button class="category-btn" data-category="history" onclick="filterEntriesByCategory(this)">역사</button>
+                <button class="category-btn" data-category="korean" onclick="filterEntriesByCategory(this)">국어</button>
+                <button class="category-btn" data-category="english" onclick="filterEntriesByCategory(this)">영어</button>
+            </div>
+
+            <!-- 항목 슬라이드 -->
+            <div class="scroll-container">
+                <div id="entriesScroll" class="items-scroll"></div>
+            </div>
+
+            <!-- 백과사전 모달 -->
+            <div id="entryModal" class="modal">
+                <div class="modal-content">
+                    <button class="modal-close" onclick="closeEntryModal()">&times;</button>
+                    <h3 class="modal-title">항목 추가</h3>
+                    <input type="text" id="entryTitle" placeholder="항목 제목" class="input-field">
+                    <select id="entryCategory" class="input-field">
+                        <option value="all">카테고리 선택</option>
+                        <option value="math">수학</option>
+                        <option value="science">과학</option>
+                        <option value="history">역사</option>
+                        <option value="korean">국어</option>
+                        <option value="english">영어</option>
+                    </select>
+                    <div class="editor-toolbar">
+                        <button onclick="formatText('bold')" class="toolbar-btn">B</button>
+                        <button onclick="formatText('italic')" class="toolbar-btn">I</button>
+                        <button onclick="insertImage()" class="toolbar-btn">이미지</button>
+                    </div>
+                    <div id="entryEditor" contenteditable="true" class="editor-box"></div>
+                    <div class="modal-actions">
+                        <button class="btn-secondary" onclick="closeEntryModal()">취소</button>
+                        <button class="btn-primary" onclick="saveEntry()">저장</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 게시판 섹션 ===== -->
+        <section id="board" class="section-module">
+            <div class="section-header">
+                <h2 class="section-title">게시판</h2>
+                <button class="btn-add" onclick="openPostModal()">+ 추가</button>
+            </div>
+            
+            <!-- 검색창 -->
+            <input type="text" id="postSearch" placeholder="검색..." class="search-input" onkeyup="searchPosts()">
+
+            <!-- 항목 슬라이드 -->
+            <div class="scroll-container">
+                <div id="postsScroll" class="items-scroll"></div>
+            </div>
+
+            <!-- 게시판 모달 -->
+            <div id="postModal" class="modal">
+                <div class="modal-content">
+                    <button class="modal-close" onclick="closePostModal()">&times;</button>
+                    <h3 class="modal-title">게시글 작성</h3>
+                    <input type="text" id="postTitle" placeholder="제목" class="input-field">
+                    <textarea id="postContent" placeholder="내용" class="input-field" style="min-height: 150px;"></textarea>
+                    <div class="modal-actions">
+                        <button class="btn-secondary" onclick="closePostModal()">취소</button>
+                        <button class="btn-primary" onclick="savePost()">게시</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 그림판 섹션 ===== -->
+        <section id="gallery" class="section-module">
+            <div class="section-header">
+                <h2 class="section-title">그림판</h2>
+            </div>
+            
+            <!-- 검색창 -->
+            <input type="text" id="drawingSearch" placeholder="검색..." class="search-input" onkeyup="searchDrawings()">
+
+            <!-- 그림판 컨트롤 -->
+            <div class="draw-toolbar">
+                <button id="brushBtn" class="draw-btn active" onclick="setDrawMode('brush')">펜</button>
+                <button id="highlightBtn" class="draw-btn" onclick="setDrawMode('highlight')">형광펜</button>
+                <input type="color" id="drawColor" value="#000000" class="color-input">
+                <input type="range" id="brushSize" min="1" max="20" value="3" class="size-slider">
+                <input type="file" id="uploadFile" accept="image/*" style="display:none">
+                <button class="draw-btn" onclick="document.getElementById('uploadFile').click()">이미지</button>
+                <button class="draw-btn" onclick="clearCanvas()">초기화</button>
+                <button class="btn-add" onclick="saveDrawing()">저장</button>
+            </div>
+
+            <!-- 캔버스 -->
+            <canvas id="canvas" class="drawing-canvas"></canvas>
+            <input type="text" id="drawingTitle" placeholder="그림 제목 (선택사항)" class="input-field" style="margin-top: 1rem;">
+
+            <!-- 저장된 그림 슬라이드 -->
+            <div class="scroll-container" style="margin-top: 2rem;">
+                <div id="drawingsScroll" class="items-scroll"></div>
+            </div>
+        </section>
+
+        <!-- ===== 캘린더 섹션 ===== -->
+        <section id="calendar" class="section-module">
+            <div class="section-header">
+                <h2 class="section-title">캘린더</h2>
+            </div>
+            <div id="calendarContent" contenteditable="true" class="calendar-box">
+                학급 일정과 메모를 여기에 작성하세요.
+            </div>
+            <div id="calendarEvents" class="calendar-events"></div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
